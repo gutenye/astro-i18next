@@ -1,14 +1,7 @@
-#!/usr/bin/env script.js
+#!/usr/bin/env bun
 
-await mixins("package-manager", "test");
+import { app, $ } from "@gutenye/script.js";
 
-globalThis.PACKAGE_MANAGER = "bun";
-
-const HELP = `
-`;
-
-app.name(PROJECT_NAME).enableCompletion().addHelpText("after", HELP.trimEnd());
-
-app.command("s").action(async () => {
-  $`tandem "tsc --project tsconfig.build.json --watch" "tsc-alias --project tsconfig.build.json --watch" "chokidar --initial build -c 'yalc push'"`;
+app.cmd("s", "Start watch mode").add(async () => {
+  await $`tandem "tsc --project tsconfig.build.json --watch" "tsc-alias --project tsconfig.build.json --watch" "chokidar --initial build -c 'yalc push'"`;
 });
